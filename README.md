@@ -1,27 +1,31 @@
-# Monitor y Predictor de Fatiga Perceptiva
+# Perceived Fatigue Monitor & Predictor
 
-Aplicación web interactiva de Ciencia de Datos que estima el nivel de fatiga diaria (escala 1 a 5) a partir de variables de hábitos y carga física —proteína diaria, horas de sueño, tipo de turno laboral y minutos de entrenamiento— y almacena el historial real por usuario en una base de datos en la nube.
+*[Leer en Español](README.es.md)*
 
-**Demo en vivo:** [Abrir aplicación en Streamlit](https://predictor-fatiga-afapena.streamlit.app/)
+Interactive Data Science web application that estimates daily fatigue levels (1–5 scale) based on daily habits and physical workload—protein intake, sleep hours, shift type, and training minutes—and stores each user's real history in a cloud database.
 
-## Stack Tecnológico
-* **Lenguaje y análisis:** Python, Pandas
+**Live Demo:** [Open Streamlit App](https://predictor-fatiga-afapena.streamlit.app/)
+
+## Tech Stack
+* **Language & Data Analysis:** Python, Pandas
 * **Machine Learning:** Scikit-learn (`LinearRegression`)
-* **Interfaz y despliegue:** Streamlit Community Cloud
-* **Base de datos en la nube:** Supabase (PostgreSQL consumido vía Data API REST con `requests`)
-* **Control de versiones:** Git y GitHub (versionado semántico `v1.0` y `v1.1`)
+* **Frontend & Deployment:** Streamlit Community Cloud
+* **Cloud Database:** Supabase (PostgreSQL consumed via REST Data API with `requests`)
+* **Version Control:** Git & GitHub (semantic versioning `v1.0`, `v1.1`, `v1.2`)
 
-## Funcionalidades Principales
-* **Simulación en tiempo real:** Sliders interactivos para predecir la fatiga estimada exacta y redondeada según la jornada.
-* **Registro multiusuario:** Almacenamiento persistente del cierre real del día filtrado por alias de usuario.
-* **Panel de seguimiento:** KPIs automáticos (días registrados, fatiga promedio, sueño promedio), gráfico de evolución temporal y tabla histórica.
-* **Respaldo híbrido:** Se conecta a Supabase mediante `st.secrets` en producción y recurre automáticamente a un CSV local (`mis_turnos.csv`) si se ejecuta sin credenciales en entorno local.
+## Key Features
+* **Real-Time Simulation:** Interactive sliders to predict both exact and rounded daily fatigue scores.
+* **Multi-User Tracking:** Persistent daily logging filtered by user alias.
+* **Analytics Dashboard:** Automated KPIs (logged days, average fatigue, average sleep), time-series trend chart, and historical table.
+* **Bilingual Interface:** Built-in English / Spanish language selector in the sidebar.
+* **Hybrid Storage Fallback:** Connects to Supabase via `st.secrets` in production and automatically falls back to a local CSV (`mis_turnos.csv`) when run locally without credentials.
 
-## Evolución del Proyecto
-* **`v1.0`:** Modelo inicial de regresión lineal, interfaz en Streamlit y persistencia en archivo CSV local.
-* **`v1.1`:** Migración de almacenamiento a PostgreSQL en la nube (Supabase) mediante API REST y manejo seguro de credenciales.
+## Project Evolution
+* **`v1.0`:** Initial linear regression model, Streamlit UI, and local CSV persistence.
+* **`v1.1`:** Migrated storage to cloud PostgreSQL (Supabase) via REST API with secure credential management.
+* **`v1.2`:** Added bilingual support (EN / ES) and English documentation.
 
-## Ejecución Local
+## Run Locally
 ```bash
 git clone [https://github.com/AFAPena/proyecto-fatiga-ds.git](https://github.com/AFAPena/proyecto-fatiga-ds.git)
 cd proyecto-fatiga-ds
